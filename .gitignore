@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+work/
+examples/
+models/
+*.pt
+*.pth
+*.safetensors
+*.stl
+*.3mf
+*.gcode
+*.blend
