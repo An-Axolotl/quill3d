@@ -2,17 +2,15 @@
 
 Quill3d turns an image into a multi-colour **printed-quilling relief** and slices it for a Bambu Lab P1S with AMS. Each colour region becomes upright 0.4 mm "paper strips": a black outline, then swirls packed inside it that follow the region's shape, standing on a thin backing plate.
 
-<p align="center"><img src="docs/img/bonsai_process.gif" width="460" alt="bonsai: photo → cut-out → parts → depth → layers → colours → strips → layer-by-layer print preview"></p>
+<p align="center"><img src="docs/img/bonsai_process.gif" width="460" alt="bonsai: photo → cut-out → parts → depth → layers → colours → strips → layer-by-layer print preview → printed result"></p>
 
 ## Results 
 
 | | |
 |---|---|
-| **Rat** (diffusion-generated line art from SDXL-Turbo, 2 colours) | <img src="docs/img/rat.jpg" width="560"> |
 | **Banana** (3 colours) | <img src="docs/img/banana.jpg" width="560"> |
-| **Sunflowers**, Van Gogh, 1888, public domain (4 colours) | <img src="docs/img/sunflowers.jpg" width="420"> |
 | **Great Wave** (4 colours, boats + Fuji kept as objects) | <img src="docs/img/wave.jpg" width="560"> |
-| **Bonsai** (photo → first run → final print in Bambu Studio) | <img src="docs/img/bonsai.jpg" width="560"> |
+| **Bonsai** (photo → first run → final version in Bambu Studio → printed result) | <img src="docs/img/bonsai.jpg" width="720"> |
 
 Final bonsai: 153 × 203 × 11.8 mm, 4 filaments (black PLA, PLA Wood "Black Walnut", green PLA, white PLA), 156 g, 10 h 32 min on a P1S.
 
