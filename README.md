@@ -10,7 +10,7 @@ Quill3d turns an image into a multi-colour **printed-quilling relief** and slice
 |---|---|
 | **Bunny** (line drawing, 2 colours) | <img src="docs/img/bunny.jpg" width="560"> |
 | **Banana** (3 colours) | <img src="docs/img/banana.jpg" width="560"> |
-| **Boot** (photo, 4 colours) | <img src="docs/img/shoe.jpg" width="380"> |
+| **Shot Sage Blue Marilyn**, Andy Warhol (6 colours, coloured backdrop kept) | <img src="docs/img/marilyn.jpg" width="560"> |
 | **Great Wave** (4 colours, boats + Fuji kept as objects) | <img src="docs/img/wave.jpg" width="560"> |
 | **Bonsai** (photo → first run → final print in Bambu Studio) | <img src="docs/img/bonsai.jpg" width="560"> |
 
