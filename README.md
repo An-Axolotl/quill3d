@@ -8,8 +8,8 @@ Quill3d turns an image into a multi-colour **printed-quilling relief** and slice
 
 | | |
 |---|---|
-| **Bunny** (line drawing, 2 colours) | <img src="docs/img/bunny.jpg" width="560"> |
-| **Banana** (3 colours) | <img src="docs/img/banana.jpg" width="560"> |
+| **Rat** (diffusion-generated line art from SDXL-Turbo, 2 colours) | <img src="docs/img/rat.jpg" width="560"> |
+| **Red Fuji**, Hokusai, c. 1830, public domain (4 colours) | <img src="docs/img/redfuji.jpg" width="560"> |
 | **Great Wave** (4 colours, boats + Fuji kept as objects) | <img src="docs/img/wave.jpg" width="560"> |
 | **Bonsai** (photo → first run → final print in Bambu Studio) | <img src="docs/img/bonsai.jpg" width="560"> |
 

@@ -1296,7 +1296,7 @@ def build(a):
                     els[-1]["wall"] = sw_
                     if a.dense_h > 0:
                         els[-1]["h"] = a.dense_h
-                    SWIRL_STATS.append(polar_swirl.last_turns)
+                    SWIRL_STATS.append(getattr(polar_swirl, "last_turns", 0.0))
                 else:
                     SWIRL_STATS.append(0.0)
                 if sp is not None and len(sp) > 4:
