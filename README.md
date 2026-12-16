@@ -1,10 +1,10 @@
-# quill3d: photos → 3D-printed paper quilling
+# Quill3d: Turn 2D photos to 3D-printed Paper Quilling
 
-quill3d turns an image into a multi-colour **paper-quilling relief** and slices it for a Bambu Lab P1S with AMS (up to 4 filaments). Each colour region becomes upright 0.4 mm "paper strips": a black outline, then swirls packed inside it that follow the region's shape, standing on a thin backing plate.
+Quill3d turns an image into a multi-colour **printed-quilling relief** and slices it for a Bambu Lab P1S with AMS. Each colour region becomes upright 0.4 mm "paper strips": a black outline, then swirls packed inside it that follow the region's shape, standing on a thin backing plate.
 
 <p align="center"><img src="docs/img/bonsai_process.gif" width="460" alt="bonsai: photo → cut-out → parts → depth → layers → colours → strips → layer-by-layer print preview"></p>
 
-## Results (input → printed design)
+## Results 
 
 | | |
 |---|---|
