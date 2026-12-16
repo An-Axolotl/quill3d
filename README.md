@@ -69,6 +69,8 @@ Colours are set per object, with no re-segmentation:
 | `--thing-colors "label=colour,..."` | colour of each prompted object |
 | `--region-color "mask.png=colour:dark\|light\|all"` | recolour inside a mask |
 | `--recolor "x,y,r=colour"` | spot fix at a position, in mm |
+| `--colors N` | number of filaments, 1–16; more than 4 needs a second AMS or manual swaps |
+| `--bg-major 0.6` | a solid background keeps its own colour if one colour covers more than this share of it, else the lightest colour |
 
 <p align="center"><img src="docs/img/bonsai_colors.jpg" width="820"></p>
 

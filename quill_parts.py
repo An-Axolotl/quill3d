@@ -734,9 +734,13 @@ def build(a):
         # lightest colour (white), no strips
         lt_ = int(np.argmax(cents_assign[:, 0]))
         keep_ = OBJ if INK is None else (OBJ | INK)
-        C = np.where(keep_, C, lt_).astype(C.dtype)
+        # a coloured backdrop (full-frame art: turquoise behind a portrait) keeps its own colour;
+        # otherwise (white / paper / mixed background) the lightest colour
+        bgc_ = np.bincount(C[~keep_].ravel(), minlength=len(cents_assign)) if (~keep_).any() else np.zeros(1)
+        bg_ = int(np.argmax(bgc_)) if bgc_.sum() and bgc_.max() / bgc_.sum() > a.bg_major else lt_
+        C = np.where(keep_, C, bg_).astype(C.dtype)
         a.scene_outline = 0; a.dividers = 0
-        print("background: solid", "(lightest colour)")
+        print("background: solid", "(lightest colour)" if bg_ == lt_ else f"(backdrop colour {bg_}, {bgc_.max() / bgc_.sum():.0%} of it)")
     cols = [Q.rgb2hex(Q.hex2rgb(p)) for p in palette] if palette else [lab2hex(c) for c in cents]
     if a.print_palette and not palette:
         # clusters come from the photo; each is PRINTED in the closest clean filament colour (one-to-one)
@@ -2028,7 +2032,7 @@ def main():
     ap.add_argument("image"); ap.add_argument("out")
     ap.add_argument("--width", type=float, default=180)
     ap.add_argument("--px", type=float, default=0.2)
-    ap.add_argument("--colors", default="auto", help="1-4 filaments, or auto = as many distinct colours as the image has")
+    ap.add_argument("--colors", default="auto", help="1-16 filaments (>4 needs more than one AMS), or auto = as many distinct colours as the image has")
     ap.add_argument("--palette", default="")
     ap.add_argument("--layer-order", default="", help="back->front, colour indices (1,3,4,2) or colours matched to the "
                     "palette ('#e4c8d5,#8b706d,black,pink'); default: big-part colours at the back")
@@ -2158,6 +2162,8 @@ def main():
     ap.add_argument("--dense-fill", default="swirl", choices=["swirl", "mix"], help="dense cells: swirl = every cell one strip "
                     "spiralling to its centre in its own shape; mix = coils / nested rings / ribbed / double coils")
     ap.add_argument("--dense-wall", type=float, default=0.42, help="dense swirl strip width mm (0 = --wall); 0.42 = one 0.4 nozzle line")
+    ap.add_argument("--bg-major", type=float, default=0.6, help="solid background: a colour covering more than this share of "
+                    "the background is kept as the backdrop colour (else the lightest colour)")
     ap.add_argument("--background", default="solid", choices=["solid", "quill"], help="solid: plain flat background in the "
                     "lightest colour (white), no strips; quill: flowing strips as before")
     ap.add_argument("--swirl-offset-fallback", type=int, default=1, help="cells the radial swirl cannot wind cleanly get an offset spiral (not a centre line)")
@@ -2194,8 +2200,10 @@ def main():
         a.colors = Q.count_colors(to_lab(cv2.resize(img_, None, fx=min(1, 600 / max(img_.shape[:2])), fy=min(1, 600 / max(img_.shape[:2])), interpolation=cv2.INTER_AREA)))
         print("auto colours:", a.colors)
     a.colors = int(a.colors) if a.colors != "auto" else 4
-    if not 1 <= a.colors <= 4 and not a.palette:
-        sys.exit("1-4 filaments")
+    if not 1 <= a.colors <= 16 and not a.palette:
+        sys.exit("1-16 filaments")
+    if a.colors > 4:
+        print(f"note: {a.colors} filaments > 4 AMS slots: needs a second AMS (or manual swaps)")
     os.makedirs(a.out, exist_ok=True)
 
     items, cols, order, top, counts, (Wmm, Hmm), P, C = build(a)
